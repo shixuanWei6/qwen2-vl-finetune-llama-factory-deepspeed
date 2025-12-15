@@ -1,0 +1,39 @@
+### 模型参数
+model_name_or_path: Qwen/Qwen2-VL-2B-Instruct  # 刚开始用2B跑通，后面换7B
+trust_remote_code: true
+
+### 方法
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+
+### 数据集 (对应 dataset_info.json 里的 key)
+dataset: dummy_demo
+dataset_dir: ./dataset  # 指向整理的数据集目录
+template: qwen2_vl
+cutoff_len: 1024
+max_samples: 1000
+overwrite_cache: true
+preprocessing_num_workers: 16
+
+### 输出
+output_dir: saves/qwen2vl_lora/standard_coco
+logging_steps: 1
+save_steps: 100
+plot_loss: true
+overwrite_output_dir: true
+
+### 训练参数 
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+
+### 硬件加速 
+# deepspeed: config/ds_z2_config.json  # 默认不开启，由命令行参数传入
+# flash_attn: fa2

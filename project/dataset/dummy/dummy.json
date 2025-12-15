@@ -1,0 +1,16 @@
+[
+  {
+    "images": ["dummy/test_image.jpg"],
+    "conversations": [
+      {"from": "user", "value": "<image>这张图里有什么？"},
+      {"from": "assistant", "value": "这是一张用于测试的图片。"}
+    ]
+  },
+  {
+    "images": ["dummy/test_image.jpg"],
+    "conversations": [
+      {"from": "user", "value": "<image>描述一下图片的颜色。"},
+      {"from": "assistant", "value": "颜色非常丰富。"}
+    ]
+  }
+]
